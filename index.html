@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龍岡支部讀書會 · 學光篇</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sky:      #6dbdbd;
+    --sky-dark: #4a9898;
+    --ink:      #1e3040;
+    --ink-mid:  #3a5268;
+    --ink-soft: #5a7285;
+    --pink:     #e8748a;
+    --pink-lt:  #f5c0cb;
+    --cream:    #fdf8f5;
+    --rule:     rgba(30,48,64,.1);
+    --sans: 'Noto Sans TC', system-ui, sans-serif;
+    --serif: 'Noto Serif TC', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SCROLL PROGRESS ── */
+  #bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--pink); width: 0; z-index: 100;
+    transition: width .08s linear;
+  }
+
+  /* ── TOPNAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(253,248,245,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--rule);
+    padding: 0 clamp(1.5rem,6vw,5rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: .85rem; font-weight: 600;
+    color: var(--ink-mid);
+    letter-spacing: .05em;
+  }
+  .nav-label {
+    font-size: .72rem;
+    color: var(--ink-soft);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: clamp(4rem,10vw,8rem) clamp(1.5rem,8vw,12rem);
+    border-bottom: 0.5px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--pink); font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 1.5px; background: var(--pink);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem,7vw,5.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 16ch;
+    letter-spacing: -.01em;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--sky-dark);
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: .82rem; color: var(--ink-soft);
+  }
+  .hero-meta-sep { width: 1px; height: 14px; background: var(--rule); }
+  .tag {
+    display: inline-block;
+    border: 0.5px solid var(--sky-dark);
+    color: var(--sky-dark);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: .72rem; letter-spacing: .06em;
+  }
+
+  /* hero deco sakura — SVG inline */
+  .hero-deco {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem,6vw,5rem);
+  }
+
+  /* ── ARTICLE ── */
+  article {
+    display: grid;
+    grid-template-columns: 1fr min(640px, calc(100% - clamp(3rem,12vw,10rem))) 1fr;
+    padding: 5rem 0 3rem;
+    gap: 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  article > * { grid-column: 2; }
+
+  .section-label {
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--pink); font-weight: 500;
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 20px; height: 1px; background: var(--pink);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem,3vw,2.2rem);
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 1.8rem;
+    letter-spacing: -.01em;
+  }
+
+  .body-text {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--ink-mid);
+  }
+  .body-text p { margin-bottom: 1.4rem; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  .hl {
+    background: rgba(109,189,189,.18);
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: var(--sky-dark);
+    font-weight: 500;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull {
+    grid-column: 1 / -1;
+    padding: 4rem clamp(2rem,8vw,10rem);
+    background: var(--sky);
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull blockquote {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem,2.8vw,2rem);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.7;
+    max-width: 700px;
+    position: relative; z-index: 1;
+  }
+  .pull blockquote::before {
+    content: '\300C';
+    display: block;
+    font-size: 5rem;
+    line-height: .6;
+    color: rgba(255,255,255,.25);
+    margin-bottom: .5rem;
+    font-family: var(--serif);
+  }
+  .pull cite {
+    display: block;
+    margin-top: 1.2rem;
+    font-size: .82rem;
+    font-style: normal;
+    color: rgba(255,255,255,.65);
+    letter-spacing: .06em;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-section { grid-column: 2; margin-top: 3rem; }
+  .accordion-list { list-style: none; border-top: 0.5px solid var(--rule); }
+  .acc-item { border-bottom: 0.5px solid var(--rule); }
+  .acc-trigger {
+    width: 100%; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    text-align: left;
+  }
+  .acc-trigger:hover .acc-label { color: var(--ink); }
+  .acc-label {
+    font-size: .9rem; font-weight: 500;
+    color: var(--ink-mid);
+    transition: color .18s;
+    flex: 1;
+  }
+  .acc-meta {
+    font-size: .72rem; color: var(--ink-soft);
+    letter-spacing: .04em; white-space: nowrap;
+  }
+  .acc-icon {
+    width: 18px; height: 18px; flex-shrink: 0;
+    position: relative;
+  }
+  .acc-icon::before, .acc-icon::after {
+    content: ''; position: absolute;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transition: transform .25s ease, opacity .25s;
+  }
+  .acc-icon::before { width: 10px; height: 1.5px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .acc-icon::after  { width: 1.5px; height: 10px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .acc-item.open .acc-icon::after { transform: translate(-50%,-50%) rotate(90deg); opacity: 0; }
+  .acc-item.open .acc-label { color: var(--ink); }
+  .acc-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .35s ease, padding .35s ease;
+  }
+  .acc-item.open .acc-body { max-height: 3000px; }
+  .acc-inner {
+    font-family: var(--serif);
+    font-size: 1rem; line-height: 2;
+    color: var(--ink-mid);
+    padding: 0 0 1.6rem;
+    border-left: 2px solid var(--pink-lt);
+    padding-left: 1.2rem;
+  }
+  .acc-inner p { margin-bottom: 1rem; }
+  .acc-inner p:last-child { margin-bottom: 0; }
+
+  /* ── REFLECTION ── */
+  .reflection-section { grid-column: 2; }
+  .reflection-card {
+    background: #fff;
+    border: 0.5px solid var(--rule);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    margin-top: .5rem;
+    position: relative;
+  }
+  .reflection-card::before {
+    content: '"';
+    position: absolute; top: .8rem; left: 1.6rem;
+    font-family: var(--serif);
+    font-size: 5rem; line-height: 1;
+    color: var(--pink-lt);
+    pointer-events: none;
+  }
+  .reflection-author {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--pink-lt);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: .82rem;
+    color: var(--pink);
+    flex-shrink: 0;
+  }
+  .reflection-name { font-weight: 500; font-size: .9rem; color: var(--ink); }
+  .reflection-role { font-size: .75rem; color: var(--ink-soft); }
+  .reflection-body {
+    font-size: .98rem; line-height: 1.95;
+    color: var(--ink-mid);
+    padding-top: .5rem;
+  }
+
+  /* ── DISCUSSION ── */
+  .discussion {
+    padding: 4rem 0 6rem;
+  }
+  .discussion-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 6vw, 5rem) 2.5rem;
+    border-bottom: 0.5px solid var(--rule);
+    margin-bottom: 2.5rem;
+  }
+  .discussion-header h2 { margin-bottom: .5rem; }
+  .discussion-header p { font-size: .9rem; color: var(--ink-soft); line-height: 1.7; }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 1rem;
+    padding: 0 clamp(.75rem, 2vw, 1.5rem);
+  }
+  .q-card {
+    border: 0.5px solid var(--rule);
+    border-radius: 10px;
+    padding: clamp(1rem, 3vw, 1.4rem) clamp(1rem, 3vw, 1.5rem);
+    background: #fff;
+    display: flex; flex-direction: column; gap: .75rem;
+    transition: border-color .18s;
+    min-width: 0;
+  }
+  .q-card:hover { border-color: rgba(30,48,64,.25); }
+  .q-num {
+    font-size: .68rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--pink);
+    font-weight: 500;
+  }
+  .q-text {
+    font-size: .93rem; line-height: 1.75;
+    color: var(--ink-mid);
+    flex: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--rule);
+    padding: 2.5rem clamp(1.5rem,6vw,5rem);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-left { font-family: var(--serif); font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+  .footer-right { font-size: .75rem; color: var(--ink-soft); opacity: .6; }
+
+  /* ── SCROLL REVEAL ── */
+  .appear {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .appear.v { opacity: 1; transform: none; }
+  .appear.d1 { transition-delay: .1s; }
+  .appear.d2 { transition-delay: .2s; }
+  .appear.d3 { transition-delay: .3s; }
+  .appear.d4 { transition-delay: .4s; }
+  .appear.d5 { transition-delay: .5s; }
+
+  @media (max-width: 768px) {
+    article { grid-template-columns: 1fr; padding: 3rem 1.5rem 2rem; }
+    article > * { grid-column: 1 !important; }
+    .reflection-section { grid-column: 1 !important; }
+    .accordion-section { grid-column: 1 !important; }
+    .pull { padding: 2.5rem 1.5rem; }
+    .pull blockquote { font-size: 1.15rem; }
+    .q-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">龍岡支部</span>
+  <span class="nav-label">支部讀書會</span>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <!-- Sakura deco top-right -->
+  <svg class="hero-deco" style="top:0;right:0;width:clamp(180px,30vw,380px);opacity:.55;" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
+    <path d="M380,0 Q300,30 220,80 Q160,118 80,90 Q40,76 10,50" stroke="#6dbdbd" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M220,80 Q200,48 185,28" stroke="#6dbdbd" stroke-width="3.5" fill="none"/>
+    <path d="M280,56 Q262,28 252,10" stroke="#6dbdbd" stroke-width="3" fill="none"/>
+    <g fill="#e8748a">
+      <circle cx="195" cy="22" r="9"/><circle cx="180" cy="14" r="7"/><circle cx="208" cy="15" r="6"/>
+      <circle cx="258" cy="8" r="9"/><circle cx="244" cy="4" r="6"/>
+      <circle cx="320" cy="18" r="8"/><circle cx="305" cy="11" r="6"/>
+      <circle cx="355" cy="28" r="7"/>
+    </g>
+    <g fill="#e8748a" opacity=".7">
+      <ellipse cx="150" cy="38" rx="8" ry="10" transform="rotate(-25,150,38)"/>
+      <ellipse cx="112" cy="50" rx="7" ry="9" transform="rotate(15,112,50)"/>
+      <ellipse cx="80" cy="30" rx="9" ry="7" transform="rotate(-10,80,30)"/>
+      <ellipse cx="50" cy="18" rx="8" ry="10" transform="rotate(20,50,18)"/>
+    </g>
+    <circle cx="218" cy="82" r="3" fill="#6dbdbd" opacity=".6"/>
+    <circle cx="282" cy="58" r="3" fill="#6dbdbd" opacity=".6"/>
+  </svg>
+
+  <div style="position:relative;z-index:1;">
+    <div class="hero-eyebrow">《新・人間革命》第23卷</div>
+    <h1>學光<br><em>學術之光，<br>照亮每一人</em></h1>
+    <div class="hero-meta">
+      <span class="tag">p.96–175</span>
+      <div class="hero-meta-sep"></div>
+      <span>龍岡支部讀書會</span>
+      <div class="hero-meta-sep"></div>
+      <span>學光篇</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<div class="wrap">
+<article>
+
+  <div class="section-label appear">背景</div>
+
+  <h2 class="appear d1">一所沒有圍牆的大學</h2>
+
+  <div class="body-text appear d2">
+    <p>1976年5月，在<span class="hl">山本伸一</span>的全力推動下，創價大學正式開設了「通訊教育部」。這個決定背後，是他對戰後日本社會的深刻觀察——許多人因動盪、貧困或家庭環境，不得不在求學途中中途放棄，帶著無法彌補的遺憾度過餘生。</p>
+    <p>伸一相信，<span class="hl">學術之光應當照亮那些渴望學習卻無緣校門的庶民</span>。他的願景是打破年齡、職業與地理位置的藩籬，讓任何人都能不論身處何地，在工作之餘挑燈夜讀，翻轉自己的命運。</p>
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull appear">
+    <blockquote>
+      學術之光，應當照亮那些渴望學習卻因種種原因無法進入正校就讀的庶民。
+      <cite>— 山本伸一</cite>
+    </blockquote>
+    <!-- deco petal -->
+    <svg style="position:absolute;right:3rem;bottom:1rem;pointer-events:none;width:120px;opacity:.3;" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="25" rx="12" ry="15" fill="#fff" transform="rotate(-22,30,25)"/>
+      <ellipse cx="70" cy="70" rx="11" ry="14" fill="#fff" transform="rotate(15,70,70)"/>
+      <ellipse cx="20" cy="115" rx="13" ry="10" fill="#fff" transform="rotate(-8,20,115)"/>
+      <ellipse cx="80" cy="155" rx="12" ry="15" fill="#fff" transform="rotate(30,80,155)"/>
+    </svg>
+  </div>
+
+  <div class="section-label appear">故事</div>
+
+  <h2 class="appear d1">孤獨馬拉松上的同行者</h2>
+
+  <div class="body-text appear d2">
+    <p>第一屆招收的「<span class="hl">學光生</span>」背景極為多元——白天在工廠揮汗的青年工人、深夜挑燈的主婦、年過古稀仍渴望求知的老人。他們懷抱著對知識的渴望，共同在創價校園裡點亮了終身學習的希望之光。</p>
+    <p>然而，通訊教育是一場兼顧工作、家庭與學業的<span class="hl">孤獨馬拉松</span>。許多學生在撰寫報告與自主學習時頻頻遭遇挫折。為了支持這群勇者，大學教授們以極大的耐心批改作業並寫下滿滿的鼓勵，地方上也自發形成互助的學習網絡。</p>
+    <p>每逢炎炎夏日的「夏季面授」，伸一更親自到校園，關心這群一邊流汗工作、一邊流汗讀書的學生。歷經無數個睡眠不足的夜晚，這些畢業生最終不僅圓了大學夢，更淬鍊出堅韌的精神，回到社會各角落，成為<span class="hl">散發智慧與慈悲光芒的基層骨幹</span>。</p>
+  </div>
+
+  <div class="accordion-section appear" style="margin-top:3rem;">
+    <div class="section-label" style="margin-bottom:1.4rem;">精選段落</div>
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.35;color:#1e3040;margin-bottom:1.8rem;letter-spacing:-.01em;">三段精選段落</h2>
+    <ul class="accordion-list">
+
+      <li class="acc-item">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-label">母親的眼淚與信念的傳承</span>
+          <span class="acc-meta">p.132–135</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body" role="region">
+          <div class="acc-inner">
+            <p>有次母親唱題時，他在背後彈吉他搗亂。母親回過頭來注視他，眼裡滿含淚水，眼神充滿著深深的悲傷。佐江避開母親的視線，心痛不已，也對自己的行為感到可恥。</p>
+            <p>母親關懷孩子的祈念不會不通達。祈求甚至能撼動大宇宙。</p>
+            <p>一九六〇年，佐江取得理髮師執照，到店裡上班。同年，他也入信了。雖然未必對佛法感興趣，但因為給母親添了許多麻煩，為了表現一點孝心，聽從了勸告。</p>
+            <p>儘管如此，他還是跟著男子部的前輩參加學會活動。前輩們極力主張青年的使命，打動了他的心。</p>
+            <p>佐江十八歲那年的春天，也因為朋友的建議，就讀了定時制高中。</p>
+            <p>一九六四年六月，他就讀定時制高中四年級時，山本伸一於第七屆大學部總會上，宣布了創辦創價大學的構想。佐江在《聖教新聞》上看到報導。伸一這樣說：「將在這所大學裡造就為世界和平貢獻力量的大人才。那時，從你們當中會產生以佛法為根柢的各個專門領域的教授，立足於教壇。為實現此培育世界領導人的目的，希望你們在這所大學努力奮鬥。」</p>
+            <p>佐江想起平時學會男子部前輩們說的：「透過這個信仰祈求，能實現任何願望。」詢問母親：「透過這個信仰一定能實現願望，是真的嗎？如果是的話，那麼只要認真祈求，我也能成為創價大學的老師嗎？」</p>
+            <p>雖然有這種想法，但他並沒有真的想當老師，因為他認為絕不可能，只不過強烈想要難倒熱中於信仰的母親。不料，母親竟回答：「可以，當然可以。只要你好好唱念題目，不斷努力，一定能成為老師！」這聲音充滿了確信。母親臉上因歡喜散發光輝。</p>
+            <p>母親相信自己的潛能所說的話，令佐江感到高興。</p>
+            <p>一旦自覺到「有人相信並期待自己」這一點，人就能發揮巨大的力量。</p>
+            <p>他下定決心。「好，努力看看！」</p>
+            <p>佐江二十二歲時從定時制高中畢業，進入中央大學法學院就讀函授教育課程。要取得函授教育學分比佐江的預想難得多，報告也無法如期完成，不知什麼時候才能大學畢業。</p>
+            <p>煩惱了很久，他打算轉到夜間部，於是與母親商量。「看來你認真考慮了，就照你的想法去做吧！一旦決定了，無論發生任何事也必須貫徹到底。要以信心為根本，度過無悔的青春。」</p>
+            <p>佐江從母親的鼓勵獲得力量，轉到大學夜間部。但由於工作關係，能好好上課的日子只有固定公休日的週一，因此佐江被取了一個外號，叫「週一男」。</p>
+            <p>「我的學業能堅持下去嗎？真能擔任大學教師嗎？……」他參加大學部夏季講習會時，向負責講授《御書》的幹部說出自己的困境，詢問應該怎麼辦？</p>
+            <p>幹部的指導很嚴厲。「從你的話裡感受不到真心要與現在的境遇奮戰的決意，而是屈服於『好難啊、太辛苦了』的情緒，不是嗎？你沒有那種正因為困難更要克服的意志。要徹底唱念題目，自己開闢完成學業的道路。這不就是信心嗎？」</p>
+            <p>佐江覺得被痛切指出了幼稚之處。</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="acc-item">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-label">勞苦是精神的研磨劑</span>
+          <span class="acc-meta">p.156</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body" role="region">
+          <div class="acc-inner">
+            <p>「你們每天要工作，還要學習，或許非常忙碌。但是所處的境遇愈嚴酷，愈是適合人的修行環境。不只是磨礪才智，反覆向勞苦挑戰，人才會有真正的成長。即使磨礪了才智，若沒有體驗勞苦，會變成懦弱的人。所以勞苦很重要。你們要勇於擔起現在的勞苦。」</p>
+            <p>教育的要點在於磨礪人心，而勞苦就是精神的研磨劑。</p>
+            <p>一九七九年春天，函授教育學院進入第四年，來年春天就要送出畢業生。函授的學生不斷增加，夏季面授課程有一千四百多人參加。</p>
+            <p>這一年「創價大節」期間的十一月三日，在白百合會所舉行第二屆「全國函授生大會」，從全國各地來了上千人。伸一高興地應邀出席並發表談話。</p>
+            <p>他先談到充滿使命感、不斷努力的人就是天才，所謂天才就是「努力的人」。</p>
+            <p>接著說起吉田松陰在松下村塾培育弟子，僅兩年之間就培育出久坂玄瑞、高杉晉作等眾多卓越人才的原因在哪裡。</p>
+            <p>教育或訓練能否有成果，未必取決於年數。透過觸發給予對方使命感，人就會發揮巨大的力量。伸一認為，松下村塾是一個例證。</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="acc-item">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-label">戰勝自己是一切勝利的開始</span>
+          <span class="acc-meta">p.166</span>
+          <span class="acc-icon" aria-hidden="true"></span>
+        </button>
+        <div class="acc-body" role="region">
+          <div class="acc-inner">
+            <p>「各位函授生，希望你們在校園裡好好鍛鍊面對任何困難也不屈不撓的精神。我的願望就是希望你們要度過戰勝自己的人生。」</p>
+            <p>古希臘哲學家柏拉圖曾說：「想取得勝利，首先要戰勝自己，無法戰勝自己是最卑劣、最可恥的事情。」</p>
+            <p>戰勝自己是一切勝利的開始，所以創價的人本教育著重於培育戰勝自己之心。</p>
+            <p>伸一繼續說：「希望你們不要與他人比較，要自己去尋找、去開創、去完成自身的人之道。不要執著名譽、名聲，要畢業生不斷學習、做自己，走向無冕之王道。」</p>
+            <p>函授生們以充滿決意的熱烈掌聲回應。</p>
+            <p>常有人追求名譽、名聲而迷失自我。重要的是凝視自己、磨礪自己，才會有真正的充實、勝利與幸福。</p>
+            <p>一九八二年四月，教育學院辦函授教育課程。畢業後可取得小學或幼兒園教師資格證書、社會教育主任的任用資格。</p>
+            <p>身為民眾的大城，創大函授教育不斷發展，學生逐年增加。</p>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="reflection-section appear" style="margin-top:3rem;">
+    <div class="section-label" style="margin-bottom:1.4rem;">心得分享</div>
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.35;color:#1e3040;margin-bottom:1.8rem;letter-spacing:-.01em;">閱讀感想</h2>
+    <div class="reflection-card">
+      <div class="reflection-author">
+        <div class="avatar">崧</div>
+        <div>
+          <div class="reflection-name">崧豪</div>
+        </div>
+      </div>
+      <p class="reflection-body">從母親這篇我看到了信仰的力量，當時家人也常為我唱題。我們因此創造了一些體驗，而兩部分都有談到學習與教育的重要性——讓我覺得無論是他人為我祈求，或是自身為目標奮鬥的同時，一定會遇到阻礙，但<strong style="font-weight:500;color:var(--ink);">堅持到底的精神，一定可以達到所想要的目標</strong>。</p>
+    </div>
+  </div>
+
+</article>
+</div>
+
+<!-- DISCUSSION -->
+<section class="wrap discussion">
+  <div class="discussion-header appear">
+    <div class="section-label">交流議題</div>
+    <h2>五個值得深談的問題</h2>
+    <p>選一個你最有感觸的題目，分享你的故事。</p>
+  </div>
+
+  <div class="q-grid">
+    <div class="q-card appear d1">
+      <div class="q-num">Q 01</div>
+      <p class="q-text">在透過唱題、學習佛法及參加學會活動的信心過程中，你有什麼樣的感受或成長？</p>
+    </div>
+    <div class="q-card appear d2">
+      <div class="q-num">Q 02</div>
+      <p class="q-text">是否曾經因為信仰而嘗試做了以前不敢做、不想做，或是覺得做不到的事情？</p>
+    </div>
+    <div class="q-card appear d3">
+      <div class="q-num">Q 03</div>
+      <p class="q-text">在信仰的過程中，是否曾受到家人、學會前輩或大哥大姐的鼓勵？對你的影響為何？</p>
+    </div>
+    <div class="q-card appear d4">
+      <div class="q-num">Q 04</div>
+      <p class="q-text">是否有與身旁友人進行佛法對話的經驗？</p>
+    </div>
+    <div class="q-card appear d5">
+      <div class="q-num">Q 05</div>
+      <p class="q-text">面對未來的挑戰，你立下了什麼樣的題目？希望自己成為一個怎樣的人？</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-left">龍岡支部 · 支部讀書會</span>
+  <span class="footer-right">《新・人間革命》第23卷 〈學光〉篇</span>
+</footer>
+
+<script>
+const bar = document.getElementById('bar');
+window.addEventListener('scroll', () => {
+  bar.style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+}, { passive: true });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.appear').forEach(el => io.observe(el));
+
+document.querySelectorAll('.acc-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+</script>
+</body>
+</html>
